@@ -1,0 +1,12 @@
+{
+  "name": "streamjelly",
+  "version": "1.0.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "package": "node package-app.js"
+  }
+}

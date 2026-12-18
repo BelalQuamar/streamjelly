@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Streamjelly</title>
+    <link rel="icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <button class="brand" data-page="movie">
+        <img width="40" src="/icon.svg" alt="" />Streamjelly
+      </button>
+      <nav>
+        <button data-page="movie">Movies</button
+        ><button data-page="tv">TV shows</button
+        ><button data-page="list">My list</button>
+      </nav>
+      <button id="settings">Settings</button>
+    </header>
+    <main>
+      <section id="welcome">
+        <div class="sky" aria-hidden="true"><i></i><b></b></div>
+        <div class="intro">
+          <small>STREAMJELLY &nbsp; / &nbsp; HOME CINEMA</small>
+          <h1>Movie night<br />starts here.</h1>
+          <p>
+            Connect The Movie Database to discover movies and shows, or open a
+            title with its TMDB ID.
+          </p>
+          <button id="connect" class="primary">Connect TMDB</button>
+        </div>
+      </section>
+      <div class="bar">
+        <form id="search" hidden>
+          <input
+            type="search"
+            id="query"
+            aria-label="Search titles"
+            placeholder="Search titles"
+            required
+          /><button>Search</button>
+        </form>
+        <form id="quick">
+          <select id="kind" aria-label="Type">
+            <option value="movie">Movie</option>
+            <option value="tv">TV show</option>
+          </select>
+          <input
+            id="number"
+            aria-label="TMDB ID"
+            inputmode="numeric"
+            placeholder="TMDB ID"
+            pattern="[1-9][0-9]{0,9}"
+            required
+          /><button>Open →</button>
+        </form>
+      </div>
+      <div id="catalog" aria-live="polite"></div>
+    </main>
+    <dialog id="config">
+      <button class="close" aria-label="Close">×</button>
+      <h2>Catalog settings</h2>
+      <form id="setup">
+        <label
+          >TMDB API Read Access Token<input
+            type="password"
+            id="token"
+            autocomplete="off"
+            placeholder="Paste your token"
+        /></label>
+        <p>
+          Get a
+          <a
+            target="_blank"
+            rel="noreferrer"
+            href="https://www.themoviedb.org/settings/api"
+            >read token from TMDB</a
+          >. It stays in this browser and is sent directly to TMDB. Clear the
+          field to disconnect.
+        </p>
+        <button class="primary">Save settings</button>
+        <p id="error" role="alert"></p>
+      </form>
+    </dialog>
+    <dialog id="details">
+      <button class="close" aria-label="Close">×</button>
+      <div id="hero">
+        <h2 id="title"></h2>
+        <p id="summary"></p>
+      </div>
+      <div id="controls">
+        <label>Source<select id="source"></select></label>
+        <label
+          >Season<input
+            type="number"
+            required
+            min="1"
+            max="999"
+            value="1"
+            id="season"
+        /></label>
+        <label
+          >Episode<input
+            type="number"
+            required
+            min="1"
+            max="9999"
+            value="1"
+            id="episode"
+        /></label>
+        <button class="primary" id="play">▶ &nbsp; Play</button
+        ><button id="save"></button>
+      </div>
+      <div id="screen"></div>
+      <p id="hint"></p>
+    </dialog>
+    <footer>
+      This product uses the TMDB API but is not endorsed or certified by TMDB.
+    </footer>
+  </body>
+</html>
